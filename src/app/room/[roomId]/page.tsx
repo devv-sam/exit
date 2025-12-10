@@ -1,14 +1,12 @@
 "use client";
 
-import { client } from "@/lib/client";
-import { useParams, useRouter } from "next/navigation";
-import { useState, useRef, useEffect } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
 import { useUsername } from "@/hooks/use-username";
-import { format } from "date-fns";
+import { client } from "@/lib/client";
 import { useRealtime } from "@/lib/realtime-client";
-import { effect } from "zod/v3";
-import { time } from "console";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { format } from "date-fns";
+import { useParams, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 function formatTimeRemaining(seconds: number) {
   const mins = Math.floor(seconds / 60);
@@ -129,7 +127,9 @@ const Page = () => {
           <div className="h-8 w-px bg-zinc-800" />
 
           <div className="flex flex-col">
-            <span className="text-xs text-zinc-500 uppercase">X-it In:</span>
+            <span className="text-xs text-zinc-500 uppercase">
+              EVACUATE IN:
+            </span>
             <span
               className={`text-sm font-bold flex items-center gap-2 ${
                 timeRemaining !== null && timeRemaining < 60
@@ -148,13 +148,15 @@ const Page = () => {
           onClick={() => destroyRoom()}
           className="text-xs bg-zinc-800 hover:bg-red-600 px-3 py-1.5 rounded text-zinc-400 hover:text-white font-bold transition-all group flex items-center gap-2 disabled:opacity-50"
         >
-          X-IT
+          EVACUATE NOW
         </button>
       </header>
       <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin">
         {messages?.messages.length === 0 && (
           <div className="flex items-center justify-center h-full">
-            <p className="text-zinc-600 text-sm font-mono">Waiting...</p>
+            <p className="text-zinc-600 text-sm font-mono">
+              Searching for counterpart…
+            </p>
           </div>
         )}
         {messages?.messages.map((msg) => (
@@ -194,7 +196,7 @@ const Page = () => {
                   inputRef.current?.focus();
                 }
               }}
-              placeholder="Type message..."
+              placeholder="Transmit intel..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               autoFocus
@@ -210,7 +212,7 @@ const Page = () => {
             disabled={!input.trim() || isPending}
             className="bg-zinc-800 text-zinc-400 px-6 text-sm font-bold hover:text-zinc-200 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
-            SEND
+            DISPATCH
           </button>
         </div>
       </div>

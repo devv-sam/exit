@@ -1,10 +1,10 @@
 "use client";
-
 import { useUsername } from "@/hooks/use-username";
 import { client } from "@/lib/client";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import DecryptedText from "@/components/DecryptedText";
 
 const Page = () => {
   return (
@@ -41,33 +41,56 @@ function Lobby() {
       <div className="w-full max-w-md space-y-8">
         {wasDestroyed && (
           <div className="bg-red-950/50 border border-red-900 p-4 text-center">
-            <p className="text-red-500 text-sm font-bold">Room deleted.</p>
+            <p className="text-red-500 text-sm font-bold">
+              <DecryptedText text="Session terminated." animateOn="view" />
+            </p>
             <p className="text-zinc-500 text-xs mt-1">
-              All messages permanently deleted
+              <DecryptedText
+                text="Residual data scrubbed from existence."
+                animateOn="view"
+              />
             </p>
           </div>
         )}
+
         {error === "room-not-found" && (
           <div className="bg-red-950/50 border border-red-900 p-4 text-center">
-            <p className="text-red-500 text-sm font-bold">You're lost.</p>
+            <p className="text-red-500 text-sm font-bold">
+              <DecryptedText text="Target not recognized." animateOn="view" />
+            </p>
             <p className="text-zinc-500 text-xs mt-1">
-              This room was never here
+              <DecryptedText
+                text="No traces detected — this channel never existed."
+                animateOn="view"
+              />
             </p>
           </div>
         )}
+
         {error === "room-full" && (
           <div className="bg-red-950/50 border border-red-900 p-4 text-center">
-            <p className="text-red-500 text-sm font-bold">Who invited you?</p>
-            <p className="text-zinc-500 text-xs mt-1">Max cap reached</p>
+            <p className="text-red-500 text-sm font-bold">
+              <DecryptedText text="Access denied." animateOn="view" />
+            </p>
+            <p className="text-zinc-500 text-xs mt-1">
+              <DecryptedText
+                text="Maximum operatives already connected."
+                animateOn="view"
+              />
+            </p>
           </div>
         )}
+
         <div className="text-center  space-y-2">
           <h1 className="text-2xl font-bold tracking-tight text-green-500">
-            {">"}exit
+            <DecryptedText text={`${">"}x-it`} animateOn="view" speed={80} />
           </h1>
           <p className="text-zinc-500 text-sm">
-            {" "}
-            A private, self-distructing chat-room
+            <DecryptedText
+              text=" Handle assigned. Do not share. Do not rename."
+              animateOn="view"
+              speed={80}
+            />
           </p>
         </div>
         <div className="border border-zinc-800 bg-zin-900/50 p-6 backdrop-blur-md">
@@ -75,11 +98,11 @@ function Lobby() {
             <div className="space-y-2">
               <label className="flex items-center text-zinc-500">
                 {" "}
-                Your Identity
+                <DecryptedText text="Your Identity" animateOn="view" />
               </label>
               <div className="flex items-center gap-3">
                 <div className="flex-1 bg-zinc-950 border border-zinc-800 p-3 text-sm text-zinc-400 font-mono">
-                  {username}
+                  <DecryptedText text={username} animateOn="view" />
                 </div>
               </div>
             </div>
@@ -87,7 +110,7 @@ function Lobby() {
               onClick={() => createRoom()}
               className="w-full bg-zinc-100 text-black p-3 text-sm hover-bg-zinc/50 hover:text-black transition-colors mt-2 cursor-pointer font-bold disabled:opacity-50"
             >
-              ENTER
+              <DecryptedText text="ENTER" animateOn="hover" />
             </button>
           </div>
         </div>
