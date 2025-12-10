@@ -1,34 +1,44 @@
 import { useState, useEffect } from "react";
-import { nanoid } from "nanoid";
+import { customAlphabet } from "nanoid";
 
 export const useUsername = () => {
-  const ANIMALS = ["jackal", "wolf", "bear", "shark"];
+  const HANDLES = [
+    "cipher",
+    "wraith",
+    "fenrir",
+    "specter",
+    "nomad",
+    "raven",
+    "phantom",
+    "nightfall",
+    "operator",
+    "ash",
+  ];
 
   const STORAGE_KEY = "chat_username";
 
+  const nano = customAlphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 4);
+
   const generateUsername = () => {
-    const word = ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
-    return `anonymous-${word}-${nanoid(5)}`;
+    const handle = HANDLES[Math.floor(Math.random() * HANDLES.length)];
+    const tag = nano();
+    return `${handle}-${tag}`;
   };
 
   const [username, setUsername] = useState<string>("");
 
   useEffect(() => {
-    const main = () => {
-      const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(STORAGE_KEY);
 
-      if (stored) {
-        setUsername(stored);
-        return;
-      }
+    if (stored) {
+      setUsername(stored);
+      return;
+    }
 
-      const generated = generateUsername();
-      localStorage.setItem(STORAGE_KEY, generated);
-
-      setUsername(generated);
-    };
-
-    main();
+    const generated = generateUsername();
+    localStorage.setItem(STORAGE_KEY, generated);
+    setUsername(generated);
   }, []);
+
   return { username };
 };
