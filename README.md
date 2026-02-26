@@ -14,3 +14,7 @@ A private, self-destructing chat room. Create temporary rooms, share them with o
 - **TanStack Query** - Data fetching
 - **Motion** - Animations
 - **Zod** - Validation
+
+
+## Media
+<img width="5088" height="3584" alt="image" src="https://github.com/user-attachments/assets/5633b123-9841-4fa0-a4fc-abf46277f65c" />
